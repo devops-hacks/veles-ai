@@ -37,7 +37,7 @@ die() { printf '[sync-models] FAIL: %s\n' "$*" >&2; exit 1; }
 [ -w "$MODELS_ROOT" ] || die "MODELS_ROOT not writable by $(id -un) (expects activation chown; see runbook step 1)"
 
 # manifest -> TSV rows: repo|rev|file|dest|sha256 (stdlib tomllib)
-ROWS="$("$SYNC_PYTHON" - "$MANIFEST" <<'PYEOF'
+ROWS="$($SYNC_PYTHON - "$MANIFEST" <<'PYEOF'
 import sys, tomllib
 
 entries = tomllib.loads(open(sys.argv[1], encoding="utf-8").read()).get("models", [])
@@ -71,7 +71,7 @@ fetch_one() {
   tmp="$out.part"
   log "fetch $dest"
   log "  url: $url"
-  curl -fL -C - --retry 3 --retry-delay 5 --speed-limit 1024 --speed-time 60 -o "$tmp" "$url" \
+  curl -sS -fL -C - --retry 3 --retry-delay 5 --speed-limit 1024 --speed-time 60 -o "$tmp" "$url" \
     || die "curl failed for $dest ($url)"
   got="$(shasum -a 256 "$tmp" | awk '{print $1}')"
   if [ "$got" != "$want" ]; then

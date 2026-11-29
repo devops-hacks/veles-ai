@@ -85,10 +85,13 @@ def test_curl_aborts_stalled_transfers():
     hours - --retry does not fire on a stall (no error), so the transfer
     hung until a manual kickstart -k. --speed-limit/--speed-time turn the
     stall into a curl error (exit 28), which --retry treats as transient:
-    self-abort, auto-resume via -C -, die loud only after retries exhaust."""
+    self-abort, auto-resume via -C -, die loud only after retries exhaust.
+    Refinement 2026-11-29: -sS - the progress meter is noise on a
+    non-tty launchd redirect (it buried the three real FAIL lines in the
+    19-hour run); -sS keeps error output, so aborts still log loudly."""
     text = SCRIPT.read_text()
     line = next(ln for ln in text.splitlines() if ln.lstrip().startswith("curl "))
     assert line.strip() == (
-        "curl -fL -C - --retry 3 --retry-delay 5 "
+        "curl -sS -fL -C - --retry 3 --retry-delay 5 "
         '--speed-limit 1024 --speed-time 60 -o "$tmp" "$url" \\'
     ), f"curl invocation drifted: {line.strip()!r}"
