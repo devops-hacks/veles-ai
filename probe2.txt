@@ -1,0 +1,3 @@
+q:"a" bs:\ end1
+printf '%s\n' cont:\
+end
