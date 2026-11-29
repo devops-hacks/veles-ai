@@ -284,3 +284,9 @@ synthetic.conf entry is now load-bearing, not hypothetical.
     `a1ppylw02qks6bs2hzmglh8f5cdk7r47-darwin-system-26.11.bb0b90d`,
     launcher `8j5wwh2h...`, inner `qxspxhi3...`; post-switch
     idempotence kick: cached OK twice, `no orphans`, `done`, zero curl.
+    Refinement (2026-11-29): `-sS` added to the transport line - the
+    progress meter is noise on a non-tty launchd redirect (it buried
+    the three real `FAIL:` lines in this run's `.err`) and `-sS` keeps
+    error output, so stall aborts still log loudly. Transport
+    semantics unchanged; the byte-for-byte guard test moved with the
+    line, RED-first.
