@@ -1,0 +1,1 @@
+q:\u0022a\u0022 bs:\u005C end1\u000Aprintf '%s\u005Cn' cont:\u005C\u000Aend\u000A
